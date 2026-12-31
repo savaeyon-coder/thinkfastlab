@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinkFast Lab — Daily 60-Second Brain Teasers & Free Puzzle Games</title>
+  <meta name="description" content="Solve today's verified brain teaser in 60 seconds, play Slide 15, Make 24, and 60-Second Sprint, and grab the 101 Brain Teasers ebook." />
+  <link rel="canonical" href="https://savaeyon-coder.github.io/thinkfastlab/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ThinkFast Lab — Daily 60-Second Brain Teasers & Free Puzzle Games" />
+  <meta property="og:description" content="Solve today's verified brain teaser in 60 seconds, play Slide 15, Make 24, and 60-Second Sprint, and grab the 101 Brain Teasers ebook." />
+  <meta property="og:url" content="https://savaeyon-coder.github.io/thinkfastlab/" />
+  <meta property="og:image" content="https://savaeyon-coder.github.io/thinkfastlab/assets/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="ThinkFast Lab logo" />
+        THINKFAST <span>LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Daily Puzzle</a>
+        <a href="archive.html">Archive</a>
+        <a href="games/slide-15.html">Slide 15</a>
+        <a href="games/make-24.html">Make 24</a>
+        <a href="games/mental-math.html">60s Sprint</a>
+        <a href="ebook.html">101-Puzzle Ebook</a>
+        <a class="yt-pill" href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">▶ Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow">⚡ Daily 60-Second Brain Teaser</div>
+      <h1>Today's <span>ThinkFast</span> Puzzle</h1>
+      <p class="sub">One verified brain teaser every day — logic, math, and visual traps. Solve it in under 60 seconds, keep your streak alive, and share your result.</p>
+    </div>
+    <div class="streak-bar" aria-label="Your stats">
+      <div class="stat-pill"><strong id="stat-streak">0</strong><span>Day Streak</span></div>
+      <div class="stat-pill"><strong id="stat-best">0</strong><span>Best</span></div>
+      <div class="stat-pill"><strong id="stat-solved">0</strong><span>Solved</span></div>
+    </div>
+  </div>
+
+  <article class="card" id="daily-card">
+    <div class="puzzle-meta">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="badge badge-cat" id="p-day">Daily #—</span>
+        <span class="badge badge-cat" id="p-cat">Logic</span>
+        <span class="badge" id="p-diff">Medium</span>
+      </div>
+      <span style="font-size:0.85rem;color:var(--muted);" id="p-date"></span>
+    </div>
+    <h2 class="puzzle-title" id="p-title">Loading today's puzzle…</h2>
+    <p class="puzzle-prompt" id="p-prompt"></p>
+    <div class="puzzle-figure" id="p-figure" hidden></div>
+    <div class="choices-grid" id="p-choices"></div>
+
+    <div class="actions-row">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-reveal">Reveal Answer</button>
+      <button type="button" class="btn btn-cyan btn-sm" id="btn-share" hidden>📋 Share Result</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-random">🎲 Try Random Puzzle</button>
+      <a class="btn btn-ghost btn-sm" href="archive.html">Browse All 53 Puzzles →</a>
+    </div>
+
+    <div class="feedback-box" id="p-feedback" hidden>
+      <div class="feedback-title" id="fb-title"></div>
+      <p id="fb-exp" style="color:var(--muted);font-size:0.95rem;"></p>
+    </div>
+  </article>
+
+  <!--
+    AD SLOT (A-ADS / Google AdSense):
+    Automatically hidden until you set 'aadsUnitId' (from a-ads.com) or 'adsenseClient' + 'adsenseSlot'
+    inside assets/config.js. See README.md for step-by-step setup instructions.
+  -->
+  <div class="ad-slot">
+<!-- BEGIN AADS AD UNIT 2467804 -->
+<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+          <iframe data-aa='2467804' src='//acceptable.a-ads.com/2467804/?size=Adaptive'
+                            style='border:0; padding:0; width:100%; max-width:728px; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+        </div>
+<!-- END AADS AD UNIT 2467804 -->
+  </div>
+</section>
+
+<section class="section">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+    <div>
+      <h2>Play Free Brain Games</h2>
+      <p style="color:var(--muted);font-size:0.95rem;">Zero downloads, zero sign-ups — instant browser puzzles built for sharp minds.</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <article class="card game-card">
+      <div>
+        <div class="game-icon">🧩</div>
+        <h3>Slide 15</h3>
+        <p>Classic 3×3 and 4×4 sliding-tile puzzle with guaranteed-solvable shuffles, move counter, and personal bests.</p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="games/slide-15.html">Play Slide 15 →</a>
+    </article>
+    <article class="card game-card">
+      <div>
+        <div class="game-icon">🎯</div>
+        <h3>Make 24</h3>
+        <p>Combine 4 numbers using +, −, ×, ÷ to hit exactly 24. Every hand is programmatically verified solvable.</p>
+      </div>
+      <a class="btn btn-cyan btn-sm" href="games/make-24.html">Play Make 24 →</a>
+    </article>
+    <article class="card game-card">
+      <div>
+        <div class="game-icon">⚡</div>
+        <h3>60-Second Sprint</h3>
+        <p>Race the clock on rapid-fire mental math and number patterns. Build combos and beat your high score.</p>
+      </div>
+      <a class="btn btn-pink btn-sm" href="games/mental-math.html">Start 60s Sprint →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="ebook-banner">
+    <div>
+      <div class="eyebrow">📘 New PDF Ebook · Product DP-014</div>
+      <h2 style="font-size:1.75rem;margin-bottom:10px;">ThinkFast Lab: 101 Brain Teasers</h2>
+      <p style="color:#cbd5e1;margin-bottom:16px;">101 original logic, math, visual SVG, and master-level brain teasers — every single answer verified, with clear step-by-step explanations at the back. Download a free 10-puzzle PDF sample right now, or unlock the full book for <strong>4.90 USDC</strong>.</p>
+      <div class="actions-row">
+        <a class="btn btn-primary" href="ebook.html">Get the Full 101-Puzzle Ebook (4.90 USDC)</a>
+        <a class="btn btn-ghost" href="assets/thinkfast-lab-10-puzzle-sample.pdf" download>⬇ Free 10-Puzzle Sample PDF</a>
+      </div>
+    </div>
+    <div class="card" style="background:#0b1026;border-color:rgba(62,224,255,0.35);">
+      <div style="font-size:0.8rem;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">What's Inside</div>
+      <ul style="list-style:none;display:grid;gap:8px;font-size:0.92rem;color:#e2e8f0;">
+        <li>✓ 5 difficulty sections (Easy → Master)</li>
+        <li>✓ Crisp vector SVG visual puzzles</li>
+        <li>✓ Full solutions &amp; explanations at the back</li>
+        <li>✓ Printable &amp; tablet-ready A4 PDF</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+    <div>
+      <h2>Watch 60-Second Puzzles on YouTube</h2>
+      <p style="color:var(--muted);">New visual brain teasers on <strong>@thinkfastlabshorts</strong> — test your intuition before the timer hits zero.</p>
+    </div>
+    <a class="btn btn-pink" href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">▶ Watch on YouTube / Subscribe</a>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>ThinkFast Lab</strong> · Daily 60-Second Brain Teasers (operated by SAVAELYON)</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="ebook.html">101-Puzzle Ebook</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refunds.html">Refunds</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/config.js"></script>
+  
+<script src="assets/puzzles.js"></script>
+<script>
+(function() {
+  const LETTERS = ["A", "B", "C", "D"];
+  const PUZZLES = window.THINKFAST_PUZZLES || [];
+  const EPOCH_MS = Date.UTC(2026, 11, 31); // Dec 31, 2026 = Daily #1
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const todayKey = new Date(todayUtc).toISOString().slice(0, 10);
+  const dayNumber = Math.max(1, Math.floor((todayUtc - EPOCH_MS) / 86400000) + 1);
+  const dailyIdx = (dayNumber - 1) % PUZZLES.length;
+
+  let currentPuzzle = PUZZLES[dailyIdx];
+  let isDailyMode = true;
+  let attempts = 0;
+  let finished = false;
+  let solvedCorrectly = false;
+
+  function loadStats() {
+    try { return JSON.parse(localStorage.getItem("tf_stats_v1") || "{}"); }
+    catch { return {}; }
+  }
+  function saveStats(s) {
+    try { localStorage.setItem("tf_stats_v1", JSON.stringify(s)); } catch {}
+  }
+  function renderStats() {
+    const s = loadStats();
+    document.getElementById("stat-streak").textContent = s.streak || 0;
+    document.getElementById("stat-best").textContent = s.best || 0;
+    document.getElementById("stat-solved").textContent = (s.solvedIds || []).length;
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function recordSolve(puzzle, correct) {
+    const s = loadStats();
+    s.solvedIds = Array.isArray(s.solvedIds) ? s.solvedIds : [];
+    if (correct && !s.solvedIds.includes(puzzle.id)) s.solvedIds.push(puzzle.id);
+    if (isDailyMode && correct && s.lastDailyDate !== todayKey) {
+      const yest = new Date(todayUtc - 86400000).toISOString().slice(0, 10);
+      s.streak = (s.lastDailyDate === yest) ? (s.streak || 0) + 1 : 1;
+      s.best = Math.max(s.best || 0, s.streak);
+      s.lastDailyDate = todayKey;
+    }
+    saveStats(s);
+    renderStats();
+  }
+
+  function renderPuzzle(p, daily) {
+    currentPuzzle = p;
+    isDailyMode = daily;
+    attempts = 0;
+    finished = false;
+    solvedCorrectly = false;
+
+    document.getElementById("p-day").textContent = daily ? ("Daily #" + dayNumber) : ("Archive #" + p.id);
+    document.getElementById("p-cat").textContent = p.category;
+    const diffEl = document.getElementById("p-diff");
+    diffEl.textContent = p.difficulty;
+    diffEl.className = "badge badge-" + p.difficulty;
+    document.getElementById("p-date").textContent = daily ? ("UTC " + todayKey) : "Practice mode";
+    document.getElementById("p-title").textContent = p.title;
+    document.getElementById("p-prompt").textContent = p.prompt;
+
+    const fig = document.getElementById("p-figure");
+    if (p.svg) { fig.innerHTML = p.svg; fig.hidden = false; }
+    else { fig.innerHTML = ""; fig.hidden = true; }
+
+    const fb = document.getElementById("p-feedback");
+    fb.hidden = true;
+    document.getElementById("btn-share").hidden = true;
+
+    const grid = document.getElementById("p-choices");
+    grid.innerHTML = "";
+    p.choices.forEach((choice, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span></span>';
+      btn.querySelector("span:last-child").textContent = choice;
+      btn.addEventListener("click", () => handlePick(choice, btn));
+      grid.appendChild(btn);
+    });
+  }
+
+  function reveal(correct, pickedWrong) {
+    finished = true;
+    solvedCorrectly = correct;
+    document.querySelectorAll("#p-choices .choice-btn").forEach((b) => {
+      b.disabled = true;
+      const txt = b.querySelector("span:last-child").textContent;
+      if (txt === currentPuzzle.answer) b.classList.add("correct");
+    });
+    const fb = document.getElementById("p-feedback");
+    fb.hidden = false;
+    fb.className = "feedback-box " + (correct ? "ok" : "no");
+    document.getElementById("fb-title").textContent = correct
+      ? ("✅ Correct! The answer is: " + currentPuzzle.answer)
+      : (pickedWrong ? ("❌ Not quite — the answer is: " + currentPuzzle.answer) : ("💡 Answer: " + currentPuzzle.answer));
+    document.getElementById("fb-exp").textContent = currentPuzzle.explanation;
+    document.getElementById("btn-share").hidden = false;
+    if (correct) recordSolve(currentPuzzle, true);
+  }
+
+  function handlePick(choice, btn) {
+    if (finished) return;
+    attempts++;
+    if (choice === currentPuzzle.answer) {
+      btn.classList.add("correct");
+      reveal(true, false);
+    } else {
+      btn.classList.add("wrong");
+      reveal(false, true);
+    }
+  }
+
+  document.getElementById("btn-reveal").addEventListener("click", () => {
+    if (!finished) reveal(false, false);
+  });
+
+  document.getElementById("btn-random").addEventListener("click", () => {
+    const others = PUZZLES.filter((x) => x.id !== currentPuzzle.id);
+    const pick = others[Math.floor(Math.random() * others.length)];
+    renderPuzzle(pick, false);
+  });
+
+  document.getElementById("btn-share").addEventListener("click", () => {
+    const label = isDailyMode ? ("ThinkFast Lab Daily #" + dayNumber) : ("ThinkFast Lab Puzzle #" + currentPuzzle.id);
+    const squares = solvedCorrectly ? "⚡🟩 Solved!" : "⚡🟨 Revealed";
+    const text = [label + " — " + currentPuzzle.title, squares, "Play free: https://savaeyon-coder.github.io/thinkfastlab/"].join(String.fromCharCode(10));
+    navigator.clipboard.writeText(text).then(
+      () => showToast("Result copied to clipboard!"),
+      () => showToast("Copy failed — select manually.")
+    );
+  });
+
+  renderStats();
+  renderPuzzle(currentPuzzle, true);
+})();
+</script>
+
+</body>
+</html>

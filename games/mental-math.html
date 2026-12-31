@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Second Mental Math Sprint | ThinkFast Lab</title>
+  <meta name="description" content="Test your mental math speed in a 60-second sprint with Easy, Medium, and Hard levels." />
+  <link rel="canonical" href="https://savaeyon-coder.github.io/thinkfastlab/games/mental-math.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="60-Second Mental Math Sprint | ThinkFast Lab" />
+  <meta property="og:description" content="Test your mental math speed in a 60-second sprint with Easy, Medium, and Hard levels." />
+  <meta property="og:url" content="https://savaeyon-coder.github.io/thinkfastlab/games/mental-math.html" />
+  <meta property="og:image" content="https://savaeyon-coder.github.io/thinkfastlab/assets/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="ThinkFast Lab logo" />
+        THINKFAST <span>LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Daily Puzzle</a>
+        <a href="../archive.html">Archive</a>
+        <a href="../games/slide-15.html">Slide 15</a>
+        <a href="../games/make-24.html">Make 24</a>
+        <a href="../games/mental-math.html" class="active">60s Sprint</a>
+        <a href="../ebook.html">101-Puzzle Ebook</a>
+        <a class="yt-pill" href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">▶ Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <div class="eyebrow">⚡ Speed Brain Training</div>
+  <h1>60-Second <span>Sprint</span></h1>
+  <p class="sub">Answer as many mental-math questions as you can in 60 seconds. Consecutive hits build a combo bonus.</p>
+</section>
+
+<div class="card" style="max-width:540px;margin:0 auto;text-align:center;">
+  <div class="streak-bar" style="justify-content:center;margin-bottom:18px;">
+    <div class="stat-pill"><strong id="mm-time">60s</strong><span>Time Left</span></div>
+    <div class="stat-pill"><strong id="mm-score">0</strong><span>Score</span></div>
+    <div class="stat-pill"><strong id="mm-combo">0x</strong><span>Combo</span></div>
+    <div class="stat-pill"><strong id="mm-best">0</strong><span>Best</span></div>
+  </div>
+
+  <div id="mm-start-view">
+    <p style="color:var(--muted);margin-bottom:16px;">Choose difficulty and press Start:</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;">
+      <button class="btn btn-sm btn-primary mm-diff" data-d="easy">Easy</button>
+      <button class="btn btn-sm btn-ghost mm-diff" data-d="medium">Medium</button>
+      <button class="btn btn-sm btn-ghost mm-diff" data-d="hard">Hard</button>
+    </div>
+    <button class="btn btn-cyan" id="mm-start" style="font-size:1.1rem;padding:13px 28px;">⚡ Start 60s Sprint</button>
+  </div>
+
+  <div id="mm-play-view" hidden>
+    <div id="mm-q" style="font-size:2.4rem;font-weight:900;color:var(--yellow);margin:14px 0 18px;"></div>
+    <div class="choices-grid" id="mm-choices"></div>
+  </div>
+
+  <div id="mm-end-view" hidden>
+    <h2 style="color:var(--yellow);margin-bottom:8px;">⏱ Time's Up!</h2>
+    <p id="mm-summary" style="font-size:1.05rem;margin-bottom:16px;color:#e2e8f0;"></p>
+    <button class="btn btn-primary" id="mm-again">Play Again</button>
+  </div>
+</div>
+<div class="ad-slot" data-ad-slot="game-math" hidden></div>
+
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>ThinkFast Lab</strong> · Daily 60-Second Brain Teasers (operated by SAVAELYON)</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="../ebook.html">101-Puzzle Ebook</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../refunds.html">Refunds</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/config.js"></script>
+  
+<script>
+(function() {
+  let diff = "easy", timeLeft = 60, score = 0, combo = 0, right = 0, total = 0, timer = null, ans = 0;
+  function bestKey() { return "tf_math_best_" + diff; }
+  function loadBest() { document.getElementById("mm-best").textContent = localStorage.getItem(bestKey()) || "0"; }
+
+  function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+  function nextQ() {
+    let a, b, op;
+    if (diff === "easy") {
+      op = Math.random() < 0.5 ? "+" : "-";
+      a = rand(5, 35); b = rand(3, 25);
+      if (op === "-" && b > a) [a, b] = [b, a];
+      ans = op === "+" ? a + b : a - b;
+    } else if (diff === "medium") {
+      const ops = ["+", "-", "×"];
+      op = ops[rand(0, 2)];
+      if (op === "×") { a = rand(3, 14); b = rand(3, 12); ans = a * b; }
+      else { a = rand(18, 95); b = rand(12, 68); if (op === "-" && b > a) [a, b] = [b, a]; ans = op === "+" ? a + b : a - b; }
+    } else {
+      const r = Math.random();
+      if (r < 0.45) { op = "×"; a = rand(11, 24); b = rand(4, 15); ans = a * b; }
+      else if (r < 0.75) { b = rand(3, 14); ans = rand(6, 24); a = b * ans; op = "÷"; }
+      else { op = "-"; a = rand(120, 340); b = rand(45, 195); if (b > a) [a, b] = [b, a]; ans = a - b; }
+    }
+    document.getElementById("mm-q").textContent = a + " " + op + " " + b + " = ?";
+    const opts = new Set([ans]);
+    while (opts.size < 4) {
+      const delta = rand(1, diff === "hard" ? 18 : 9) * (Math.random() < 0.5 ? 1 : -1);
+      if (ans + delta >= 0) opts.add(ans + delta);
+    }
+    const arr = Array.from(opts).sort(() => Math.random() - 0.5);
+    const grid = document.getElementById("mm-choices");
+    grid.innerHTML = "";
+    arr.forEach((v) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.style.justifyContent = "center";
+      btn.style.fontSize = "1.3rem";
+      btn.textContent = String(v);
+      btn.addEventListener("click", () => {
+        total++;
+        if (v === ans) {
+          right++; combo++;
+          score += 10 + Math.min(combo, 5) * 2;
+        } else {
+          combo = 0;
+        }
+        document.getElementById("mm-score").textContent = score;
+        document.getElementById("mm-combo").textContent = combo + "x";
+        nextQ();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function start() {
+    timeLeft = 60; score = 0; combo = 0; right = 0; total = 0;
+    document.getElementById("mm-time").textContent = "60s";
+    document.getElementById("mm-score").textContent = "0";
+    document.getElementById("mm-combo").textContent = "0x";
+    document.getElementById("mm-start-view").hidden = true;
+    document.getElementById("mm-end-view").hidden = true;
+    document.getElementById("mm-play-view").hidden = false;
+    nextQ();
+    clearInterval(timer);
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("mm-time").textContent = timeLeft + "s";
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        const prev = parseInt(localStorage.getItem(bestKey()) || "0", 10);
+        if (score > prev) localStorage.setItem(bestKey(), String(score));
+        loadBest();
+        const acc = total ? Math.round((right / total) * 100) : 0;
+        document.getElementById("mm-play-view").hidden = true;
+        document.getElementById("mm-end-view").hidden = false;
+        document.getElementById("mm-summary").textContent =
+          "Score: " + score + " pts · " + right + "/" + total + " correct (" + acc + "% accuracy)";
+      }
+    }, 1000);
+  }
+
+  document.querySelectorAll(".mm-diff").forEach((b) => {
+    b.addEventListener("click", () => {
+      diff = b.dataset.d;
+      document.querySelectorAll(".mm-diff").forEach((x) => {
+        x.className = "btn btn-sm mm-diff " + (x === b ? "btn-primary" : "btn-ghost");
+      });
+      loadBest();
+    });
+  });
+  document.getElementById("mm-start").addEventListener("click", start);
+  document.getElementById("mm-again").addEventListener("click", () => {
+    document.getElementById("mm-end-view").hidden = true;
+    document.getElementById("mm-start-view").hidden = false;
+  });
+  loadBest();
+})();
+</script>
+
+</body>
+</html>
