@@ -1,39 +1,29 @@
-name: Deploy ThinkFast Lab to GitHub Pages
+name: Build & Publish ThinkFast Lab to gh-pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  contents: write
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare static site artifact and decode sample PDF
+      - name: Build clean static site and decode sample PDF
         run: |
-          mkdir -p _site
-          cp -r index.html archive.html ebook.html privacy.html terms.html refunds.html sitemap.xml robots.txt assets games _site/
-          base64 -d _site/assets/thinkfast-lab-10-puzzle-sample.pdf.b64 > _site/assets/thinkfast-lab-10-puzzle-sample.pdf
-          rm -f _site/assets/thinkfast-lab-10-puzzle-sample.pdf.b64
-          touch _site/.nojekyll
-          ls -lh _site/assets/thinkfast-lab-10-puzzle-sample.pdf
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          mkdir -p /tmp/site
+          cp -r index.html archive.html ebook.html privacy.html terms.html refunds.html sitemap.xml robots.txt assets games /tmp/site/
+          base64 -d /tmp/site/assets/thinkfast-lab-10-puzzle-sample.pdf.b64 > /tmp/site/assets/thinkfast-lab-10-puzzle-sample.pdf
+          rm -f /tmp/site/assets/thinkfast-lab-10-puzzle-sample.pdf.b64
+          touch /tmp/site/.nojekyll
+          ls -lh /tmp/site/assets/thinkfast-lab-10-puzzle-sample.pdf
+      - name: Push to gh-pages branch
+        run: |
+          cd /tmp/site
+          git init -b gh-pages
+          git config user.name "SAVAELYON"
+          git config user.email "savaeyon@gmail.com"
+          git add -A
+          git commit -m "Publish ThinkFast Lab static site and decoded sample PDF"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages:gh-pages
