@@ -5,7 +5,7 @@
  */
 window.THINKFAST_CONFIG = {
   // 1) A-ADS (crypto ad network, no KYC): paste your numeric Ad Unit ID from a-ads.com (e.g. "2448856")
-  aadsUnitId: "",
+  aadsUnitId: "2467804",
 
   // 2) Google AdSense (optional alternative to A-ADS): paste ca-pub-XXXX and data-ad-slot
   adsenseClient: "",
