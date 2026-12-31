@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzle Archive — 53 Verified Brain Teasers | ThinkFast Lab</title>
+  <meta name="description" content="Browse and play 53 verified logic, math, visual, and riddle brain teasers in the ThinkFast Lab archive." />
+  <link rel="canonical" href="https://savaeyon-coder.github.io/thinkfastlab/archive.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Puzzle Archive — 53 Verified Brain Teasers | ThinkFast Lab" />
+  <meta property="og:description" content="Browse and play 53 verified logic, math, visual, and riddle brain teasers in the ThinkFast Lab archive." />
+  <meta property="og:url" content="https://savaeyon-coder.github.io/thinkfastlab/archive.html" />
+  <meta property="og:image" content="https://savaeyon-coder.github.io/thinkfastlab/assets/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="ThinkFast Lab logo" />
+        THINKFAST <span>LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Daily Puzzle</a>
+        <a href="archive.html" class="active">Archive</a>
+        <a href="games/slide-15.html">Slide 15</a>
+        <a href="games/make-24.html">Make 24</a>
+        <a href="games/mental-math.html">60s Sprint</a>
+        <a href="ebook.html">101-Puzzle Ebook</a>
+        <a class="yt-pill" href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">▶ Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <div class="eyebrow">📚 Verified Puzzle Bank</div>
+  <h1>Puzzle <span>Archive</span></h1>
+  <p class="sub">Play all 53 interactive brain teasers from our daily rotation. Your solved progress is saved automatically in your browser.</p>
+</section>
+
+<div class="filters" id="cat-filters">
+  <button class="filter-btn active" data-cat="All">All (53)</button>
+  <button class="filter-btn" data-cat="Visual">Visual &amp; Geometry</button>
+  <button class="filter-btn" data-cat="Math">Math &amp; Patterns</button>
+  <button class="filter-btn" data-cat="Logic">Logic &amp; Deduction</button>
+  <button class="filter-btn" data-cat="Riddle">Riddles</button>
+</div>
+
+<div id="archive-list" style="display:grid;gap:14px;"></div>
+
+<div class="ad-slot" data-ad-slot="archive-bottom" hidden></div>
+
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>ThinkFast Lab</strong> · Daily 60-Second Brain Teasers (operated by SAVAELYON)</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@thinkfastlabshorts" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="ebook.html">101-Puzzle Ebook</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refunds.html">Refunds</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/config.js"></script>
+  
+<script src="assets/puzzles.js"></script>
+<script>
+(function() {
+  const PUZZLES = window.THINKFAST_PUZZLES || [];
+  const LETTERS = ["A", "B", "C", "D"];
+  let activeCat = "All";
+
+  function getSolved() {
+    try { return (JSON.parse(localStorage.getItem("tf_stats_v1") || "{}").solvedIds) || []; }
+    catch { return []; }
+  }
+  function markSolved(id) {
+    try {
+      const s = JSON.parse(localStorage.getItem("tf_stats_v1") || "{}");
+      s.solvedIds = Array.isArray(s.solvedIds) ? s.solvedIds : [];
+      if (!s.solvedIds.includes(id)) s.solvedIds.push(id);
+      localStorage.setItem("tf_stats_v1", JSON.stringify(s));
+    } catch {}
+  }
+
+  function render() {
+    const solved = new Set(getSolved());
+    const list = document.getElementById("archive-list");
+    list.innerHTML = "";
+    const filtered = activeCat === "All" ? PUZZLES : PUZZLES.filter((p) => p.category === activeCat);
+    filtered.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const isSolved = solved.has(p.id);
+      card.innerHTML =
+        '<div class="puzzle-meta">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<span class="badge badge-cat">#' + p.id + '</span>' +
+            '<span class="badge badge-cat">' + p.category + '</span>' +
+            '<span class="badge badge-' + p.difficulty + '">' + p.difficulty + '</span>' +
+            (isSolved ? '<span class="badge badge-Easy">✓ Solved</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<h3 class="puzzle-title" style="font-size:1.15rem;"></h3>' +
+        '<p class="puzzle-prompt" style="font-size:0.98rem;"></p>' +
+        (p.svg ? '<div class="puzzle-figure">' + p.svg + '</div>' : '') +
+        '<div class="choices-grid"></div>' +
+        '<div class="feedback-box" hidden><div class="feedback-title"></div><p style="color:var(--muted);font-size:0.92rem;"></p></div>';
+      card.querySelector("h3").textContent = p.title;
+      card.querySelector(".puzzle-prompt").textContent = p.prompt;
+      const grid = card.querySelector(".choices-grid");
+      const fb = card.querySelector(".feedback-box");
+      let done = false;
+      p.choices.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-btn";
+        b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span></span>';
+        b.querySelector("span:last-child").textContent = c;
+        b.addEventListener("click", () => {
+          if (done) return;
+          done = true;
+          const ok = c === p.answer;
+          if (!ok) b.classList.add("wrong");
+          grid.querySelectorAll("button").forEach((btn) => {
+            btn.disabled = true;
+            if (btn.querySelector("span:last-child").textContent === p.answer) btn.classList.add("correct");
+          });
+          fb.hidden = false;
+          fb.className = "feedback-box " + (ok ? "ok" : "no");
+          fb.querySelector(".feedback-title").textContent = ok ? ("✅ Correct: " + p.answer) : ("❌ Answer: " + p.answer);
+          fb.querySelector("p").textContent = p.explanation;
+          if (ok) markSolved(p.id);
+        });
+        grid.appendChild(b);
+      });
+      list.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("#cat-filters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cat-filters .filter-btn").forEach((x) => x.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      render();
+    });
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
