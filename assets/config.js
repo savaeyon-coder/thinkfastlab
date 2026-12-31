@@ -14,7 +14,7 @@ window.THINKFAST_CONFIG = {
   // 3) PayPal checkout for DP-014 (101 Brain Teasers Ebook):
   // Paste a real PayPal.me link (e.g. "https://www.paypal.me/YourHandle/4.90USD")
   // or a PayPal Hosted Buy Now URL. Keep empty ("") to hide the PayPal option.
-  paypalUrl: "",
+  paypalUrl: "https://www.paypal.me/luciansava26/4.90USD",
   paypalLabel: "Pay $4.90 with PayPal",
 
   // 4) Verified USDC wallets (public receive addresses only)
